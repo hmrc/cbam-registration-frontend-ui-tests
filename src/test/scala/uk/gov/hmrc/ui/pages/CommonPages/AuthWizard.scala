@@ -19,7 +19,7 @@ package uk.gov.hmrc.ui.pages.CommonPages
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
 import uk.gov.hmrc.ui.pages.CommonPages.AuthWizard.click
-import uk.gov.hmrc.ui.util.TestDataConstants.{affinityIndividual, affinityOrganisation, highConfidence}
+import uk.gov.hmrc.ui.util.TestDataConstants.affinityOrganisation
 import uk.gov.hmrc.ui.util.{Env, Urls}
 
 object AuthWizard extends BasePage {
@@ -36,7 +36,7 @@ object AuthWizard extends BasePage {
   val btnSubmit: By       = By.id("submit")
 
   def loginAsOrganisation(): Unit = {
-    AuthWizard.navigateToPage(Urls.AUTH)
+    AuthWizard.navigateToPage(url + Urls.AUTH)
     driver.findElement(affinityGroup).sendKeys(affinityOrganisation)
     click(btnSubmit)
   }

@@ -18,10 +18,9 @@ package uk.gov.hmrc.ui.pages
 
 import com.typesafe.scalalogging.LazyLogging
 import org.openqa.selenium.support.ui.{ExpectedConditions, FluentWait, Wait, WebDriverWait}
-import org.openqa.selenium.{By, JavascriptExecutor, WebDriver, WebElement}
+import org.openqa.selenium.{By, WebDriver, WebElement}
 import org.scalatest.concurrent.Eventually
 import org.scalatest.matchers.must.Matchers
-import org.scalatest.time.{Millis, Span}
 import uk.gov.hmrc.selenium.component.PageObject
 import uk.gov.hmrc.selenium.webdriver.Driver
 import uk.gov.hmrc.ui.driver.BrowserDriver
@@ -32,10 +31,6 @@ trait BasePage extends PageObject with Eventually with Matchers with LazyLogging
 
   /** Implicit wait */
   implicit def w: WebDriverWait = new WebDriverWait(driver, Duration.ofSeconds(30))
-
-  logger.info(
-    s"Instantiating Browser: ${sys.props.getOrElse("browser", "'browser' System property not set. This is required")}"
-  )
 
   /** Locator values */
   object Locators {

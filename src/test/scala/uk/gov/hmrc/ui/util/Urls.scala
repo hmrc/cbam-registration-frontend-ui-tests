@@ -16,12 +16,12 @@
 
 package uk.gov.hmrc.ui.util
 
-import uk.gov.hmrc.ui.util.Env.baseUrl
-
-object Urls extends Enumeration {
+object Urls {
   val env: String = Option(System.getProperty("environment")).map(_.toLowerCase).getOrElse("local")
 
   val AUTH: String =
-    baseUrl + "auth-login-stub/gg-sign-in?continue=/cbam/registration"
+    if (env == "local")
+      "auth-login-stub/gg-sign-in?continue=http://localhost:11010/cbam/registration"
+    else "auth-login-stub/gg-sign-in?continue=/cbam/registration"
 
 }
